@@ -15,7 +15,7 @@ app.post("/add-user",(req,res)=>{
 
     conn.query(insert,[username,password],(err,result)=>{
         if (err) {
-           console.log({error:err}); 
+           return res.json({error:err})
         }
         return res.json("user added");
     });
