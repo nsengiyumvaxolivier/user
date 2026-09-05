@@ -1,9 +1,25 @@
 const mysql = require('mysql2');
 require('dotenv').config();
-const conn=mysql.createConnection({
-    user:process.env.USER,
-    host:process.env.HOST,
-    password:process.env.PASSWORD,
-    database:process.env.DB
-})
-module.exports =conn
+
+const conn = mysql.createConnection({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT || 3306
+});
+
+conn.connect((err) => {
+    if (err) {
+        console.error("Database connection failed:", err);
+        return;
+    }
+
+    console.log("Database connected successfully!");
+});
+
+conn.on('error', (err) => {
+    console.error("MySQL error:", err);
+});
+
+module.exports = conn;
