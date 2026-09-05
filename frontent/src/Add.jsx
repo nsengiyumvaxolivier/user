@@ -7,7 +7,7 @@ function Add() {
         password:""
     });
     function saveuser(){
-        axios.post("http://localhost:7000/add-user",user)
+        axios.post("https://user-1-l08t.onrender.com/add-user",user)
     .then(res=>{
         alert(res.data);
     }) 
